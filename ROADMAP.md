@@ -4,18 +4,21 @@ This roadmap keeps the project focused on practical accompaniment work rather th
 
 ## Near term
 
-- Add more example briefs across pop, R&B, hip-hop, singer-songwriter, and sync-bed use cases.
-- Expand delivery-notes templates for more handoff formats.
-- Expand stem package checklist examples for more delivery contexts.
-- Improve tests around generated brief formatting.
-- Add GitHub topics and a clearer repository description.
+- Add GitHub topics and a clearer repository description. This is a repository-settings change and is not part of the skill files.
+
+## Shipped in the current docs pass
+
+- Example briefs across pop, R&B, trap-pop, singer-songwriter, and sync-bed use cases, plus a revision brief.
+- Delivery-note templates for common handoff formats.
+- Stem package examples for topline writing, producer mix, sync cue, and revision rounds.
+- Tests for generated brief and delivery-note formatting.
+- Public producer-style intake prompts.
+- Apple Loops arrangement patterns by energy curve.
 
 ## Medium term
 
-- Add optional packaging templates for stems, stereo bounces, and source-loop notes.
-- Build a public prompt library for producer-style intake.
-- Document common Apple Loops arrangement patterns by energy curve.
-- Add examples for revising an existing accompaniment rather than starting from scratch.
+- Add optional script presets that fill packaging templates for stems, stereo bounces, and source-loop notes.
+- Add a second revision example that starts from an existing stem folder rather than a written brief.
 
 ## Not planned
 

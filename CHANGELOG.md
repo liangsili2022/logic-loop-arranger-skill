@@ -6,7 +6,20 @@ This project follows a lightweight changelog format while it is pre-1.0.
 
 ## Unreleased
 
-No unreleased changes yet.
+### Added
+
+- Producer prompt library for minimal intake, reference comparison, revision, chorus lift, and sparse topline-canvas prompts.
+- Delivery-note templates for songwriting demos, producer collaboration, sync-bed cues, and stem review.
+- Stem package examples with file names, section maps, and source-loop notes for four handoff contexts.
+- Apple Loops energy-curve patterns for chorus lift, night-drive restraint, sync beds, trap-pop half-time, and singer-songwriter support beds.
+- A revision example for an existing accompaniment, instead of only blank-page briefs.
+- Formatting tests for brief field order, omitted references, and repeated delivery-note sections and stems.
+
+### Fixed
+
+- Delivery-note parsing no longer keeps a shared mutable list when `--section`, `--stem`, or `--note` is omitted.
+- Brief and delivery-note helpers now reject blank required fields, collapse multiline values into one line, and create missing parent directories for `--out`.
+- Default helper outputs and Python bytecode are ignored so local checks do not look like source changes.
 
 ## 0.2.0 - 2026-06-01
 

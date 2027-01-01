@@ -32,6 +32,10 @@ The stable surface today is:
 - repeatable producer-brief generation through [scripts/create_producer_brief.py](scripts/create_producer_brief.py)
 - repeatable Logic handoff notes through [scripts/create_delivery_notes.py](scripts/create_delivery_notes.py)
 - stem package preparation guidance in [references/stem-package-checklist.md](references/stem-package-checklist.md)
+- a public producer prompt library in [references/producer-prompt-library.md](references/producer-prompt-library.md)
+- delivery-note templates in [references/delivery-note-templates.md](references/delivery-note-templates.md)
+- stem package examples in [examples/stem-package-examples.md](examples/stem-package-examples.md)
+- Apple Loops energy-curve patterns in [references/energy-curve-patterns.md](references/energy-curve-patterns.md)
 - documentation for realistic Logic Pro handoff boundaries
 
 The next maturity target is to grow this into a small, well-tested skill package with more genre examples, packaging helpers, and maintainer-friendly issue triage.
@@ -126,11 +130,15 @@ logic-loop-arranger-skill/
 ├── agents/
 │   └── openai.yaml
 ├── examples/
-│   └── example-briefs.md
+│   ├── example-briefs.md
+│   └── stem-package-examples.md
 ├── references/
 │   ├── accompaniment-workflow.md
+│   ├── delivery-note-templates.md
+│   ├── energy-curve-patterns.md
 │   ├── intake-patterns.md
 │   ├── logic-automation-limits.md
+│   ├── producer-prompt-library.md
 │   └── stem-package-checklist.md
 ├── scripts/
 │   ├── create_delivery_notes.py
@@ -139,6 +147,7 @@ logic-loop-arranger-skill/
 │   ├── test_create_delivery_notes.py
 │   ├── test_create_producer_brief.py
 │   ├── test_example_briefs.py
+│   ├── test_reference_docs.py
 │   ├── test_repository_metadata.py
 │   └── test_stem_package_checklist.py
 ├── CHANGELOG.md
@@ -177,6 +186,8 @@ Examples of the kinds of prompts this skill should handle well:
 - “Expand this Apple Loops beat into a full song structure and prep stems for Logic.”
 
 For sample creative briefs, see [examples/example-briefs.md](examples/example-briefs.md).
+For intake prompts, see [references/producer-prompt-library.md](references/producer-prompt-library.md).
+For section energy curves, see [references/energy-curve-patterns.md](references/energy-curve-patterns.md).
 
 ## Producer brief helper
 
@@ -214,6 +225,51 @@ python3 scripts/create_delivery_notes.py \
   --out logic-delivery-notes.md
 ```
 
+## Formatting contract
+
+Both helpers are dependency-free and write UTF-8 text that ends with a single trailing newline.
+Scalar fields are one line: surrounding whitespace is removed, and internal line breaks collapse to spaces.
+Blank required values are rejected instead of being written as empty fields.
+If `--out` points at a missing directory, the helper creates the parent directory.
+
+Producer brief field order:
+
+```text
+Title: <title>
+Brief:
+- Style: <style>
+- Mood: <mood>
+- Tempo: <tempo>
+- Key: <key>
+- Harmony: <harmony>
+- Palette: <palette>
+- Finish level: <finish>
+- Deliverable: <deliverable>
+- References: <ref>, <ref>
+```
+
+The References line is omitted when `--references` is missing, empty, or only commas and whitespace.
+`Key`, `Harmony`, and `Finish level` still print when left at their defaults (`TBD`, `TBD`, and `songwriting demo`).
+
+Logic delivery notes use this heading order:
+
+```text
+# Logic Delivery Notes: <title>
+## Session
+## Section Map
+## Stem Naming
+## Logic Import Notes
+## Automation Boundaries
+```
+
+Session fields stay in this order: Title, Tempo, Key, Sample rate, Bit depth.
+Repeated `--section`, `--stem`, and `--note` values are kept in the order given, including duplicates.
+Blank repeated values are dropped.
+When a list is empty, the note contains one fallback line instead of an empty section.
+The default sample rate is `48 kHz` and the default bit depth is `24-bit`.
+
+Filled handoff templates for a songwriting demo, a producer collaboration, a sync-bed cue, and a stem review live in [references/delivery-note-templates.md](references/delivery-note-templates.md).
+
 ## Development checks
 
 Run the local checks before opening a pull request:
@@ -241,14 +297,31 @@ The repository includes the standard OSS project docs expected by contributors a
 - [references/intake-patterns.md](references/intake-patterns.md)
   Producer-style intake prompts and ambiguity-reduction patterns
 
+- [references/producer-prompt-library.md](references/producer-prompt-library.md)
+  Reusable minimal, comparison, revision, chorus-lift, and sparse-canvas prompts
+
 - [references/accompaniment-workflow.md](references/accompaniment-workflow.md)
   Loop selection, arrangement, export, and packaging heuristics
+
+- [references/energy-curve-patterns.md](references/energy-curve-patterns.md)
+  Section maps and loop-role guidance for five Apple Loops energy curves
 
 - [references/logic-automation-limits.md](references/logic-automation-limits.md)
   Honest guidance on what Logic Pro can and cannot be automated reliably
 
 - [references/stem-package-checklist.md](references/stem-package-checklist.md)
   Practical checklist for aligned stems, naming, source loops, arrangement maps, and Logic-ready handoff checks
+
+- [references/delivery-note-templates.md](references/delivery-note-templates.md)
+  Handoff templates for songwriting demos, producer collaboration, sync cues, and stem review
+
+### Examples
+
+- [examples/example-briefs.md](examples/example-briefs.md)
+  Locked creative briefs, including a revision of an existing accompaniment
+
+- [examples/stem-package-examples.md](examples/stem-package-examples.md)
+  File names, section maps, and source-loop notes for four delivery contexts
 
 ### Script
 

@@ -26,7 +26,7 @@ class ExampleBriefsTest(unittest.TestCase):
     def test_each_example_keeps_required_sections(self) -> None:
         content = EXAMPLES.read_text(encoding="utf-8")
 
-        for example_number in range(1, 8):
+        for example_number in range(1, 9):
             with self.subTest(example_number=example_number):
                 marker = f"## Example {example_number}:"
                 self.assertIn(marker, content)
