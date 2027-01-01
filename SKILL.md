@@ -56,6 +56,7 @@ If the user is vague, ask for 2-3 concrete anchors like:
 - “demo sketch, or nearly finished backing track?”
 
 Use [references/intake-patterns.md](references/intake-patterns.md) when you need example intake language.
+Use [references/producer-prompt-library.md](references/producer-prompt-library.md) for reusable minimal, comparison, revision, chorus-lift, and sparse-canvas prompts. Keep those prompts on accompaniment. Do not use them to request lyrics, a topline melody, or vocal synthesis.
 
 ## Step 2: Lock the production brief
 
@@ -129,6 +130,7 @@ Default commercial-pop harmony options:
 Only state harmony choices as defaults. Adjust to references.
 
 Use [references/accompaniment-workflow.md](references/accompaniment-workflow.md) for production heuristics and packaging standards.
+Use [references/energy-curve-patterns.md](references/energy-curve-patterns.md) when the section map should follow a known energy curve: sparse-to-wide chorus lift, night-drive restraint, sync-bed gradual build, trap-pop half-time lift, or a singer-songwriter support bed.
 
 ## Step 5: Package the handoff
 
@@ -147,7 +149,9 @@ Recommended output naming:
 If exporting stems, align them from 0:00 and make them full song length.
 
 Use [scripts/create_delivery_notes.py](scripts/create_delivery_notes.py) when you need a repeatable Markdown note for section timing, stem naming, Logic import notes, and automation boundaries.
+Use [references/delivery-note-templates.md](references/delivery-note-templates.md) to match that note to a songwriting demo, producer collaboration, sync-bed cue, or stem-review handoff.
 Use [references/stem-package-checklist.md](references/stem-package-checklist.md) before final handoff when the user needs stems, source loop references, or a Logic-ready import package.
+Use [examples/stem-package-examples.md](examples/stem-package-examples.md) when the checklist needs a concrete file list for topline writing, a producer mix, a sync cue, or a revision round.
 
 ## Interaction style
 
@@ -174,8 +178,12 @@ When working in a local workspace:
 If you need bundled resources:
 - read [references/accompaniment-workflow.md](references/accompaniment-workflow.md) for process and heuristics
 - read [references/intake-patterns.md](references/intake-patterns.md) for question framing
+- read [references/producer-prompt-library.md](references/producer-prompt-library.md) for reusable accompaniment intake prompts
 - read [references/logic-automation-limits.md](references/logic-automation-limits.md) before UI scripting inside Logic Pro
+- read [references/energy-curve-patterns.md](references/energy-curve-patterns.md) before designing a section energy curve
 - read [references/stem-package-checklist.md](references/stem-package-checklist.md) before preparing stems or Logic import packs
+- read [references/delivery-note-templates.md](references/delivery-note-templates.md) before choosing a handoff format
 - use [scripts/create_producer_brief.py](scripts/create_producer_brief.py) when you want to turn a locked direction into a reusable brief artifact
 - use [scripts/create_delivery_notes.py](scripts/create_delivery_notes.py) when you want to generate a Logic handoff note for stems and import prep
 - use [examples/example-briefs.md](examples/example-briefs.md) when you need sample direction patterns or example outcomes
+- use [examples/stem-package-examples.md](examples/stem-package-examples.md) when you need a concrete stem-folder example

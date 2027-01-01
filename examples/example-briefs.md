@@ -113,3 +113,19 @@ Locked brief:
 - Palette: grooved drums, warm bass, clean keys, muted guitar plucks, light synth top
 - Finish level: full demo arrangement with believable section contrast
 - Deliverable: full stereo bounce, aligned stems, section map, and Logic import notes
+
+## Example 8: Chorus-lift revision
+
+Input direction:
+- "The verse pocket is right. Do not restart the track."
+- "The chorus needs to open up, but it should stay the same record."
+- "Leave the vocal range empty and send aligned stems of the revision."
+
+Locked brief:
+- Style: revision of an existing pop/R&B accompaniment
+- Tempo: keep the current tempo
+- Key: keep the current key center
+- Harmony: same verse loop, with a wider hook variation rather than a new progression
+- Palette: original drum family, bass printed only on the hook, one added texture
+- Finish level: revision pass with an explicit change list
+- Deliverable: revised stereo bounce, aligned stems, section map, and a note that says what stayed and what changed

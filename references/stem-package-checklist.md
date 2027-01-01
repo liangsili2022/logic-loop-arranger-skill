@@ -2,6 +2,8 @@
 
 Use this checklist before handing accompaniment stems to a songwriter, producer, or Logic Pro session.
 
+For filled examples, see [../examples/stem-package-examples.md](../examples/stem-package-examples.md). Those examples cover a topline writing package, a producer mix handoff, a sync cue package, and a revision round.
+
 The goal is a package that opens cleanly, stays aligned, and does not depend on fragile Logic Pro automation.
 
 ## Required Files

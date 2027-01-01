@@ -37,6 +37,10 @@ class StemPackageChecklistTest(unittest.TestCase):
             "[references/stem-package-checklist.md](references/stem-package-checklist.md)",
             content,
         )
+        self.assertIn(
+            "[../examples/stem-package-examples.md](../examples/stem-package-examples.md)",
+            CHECKLIST.read_text(encoding="utf-8"),
+        )
 
 
 if __name__ == "__main__":

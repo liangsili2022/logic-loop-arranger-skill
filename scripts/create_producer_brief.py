@@ -6,6 +6,30 @@ import argparse
 from pathlib import Path
 
 
+# Stable user-facing order. Optional References is appended only when present.
+BRIEF_FIELDS = (
+    "style",
+    "mood",
+    "tempo",
+    "key",
+    "harmony",
+    "palette",
+    "finish",
+    "deliverable",
+)
+
+FIELD_LABELS = {
+    "style": "Style",
+    "mood": "Mood",
+    "tempo": "Tempo",
+    "key": "Key",
+    "harmony": "Harmony",
+    "palette": "Palette",
+    "finish": "Finish level",
+    "deliverable": "Deliverable",
+}
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Create a compact producer brief for accompaniment-focused sessions."
@@ -13,7 +37,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--title", default="Untitled Session")
     parser.add_argument("--style", required=True, help="Genre or substyle")
     parser.add_argument("--mood", required=True, help="Emotional direction")
-    parser.add_argument("--references", default="", help="Comma-separated artist or song references")
+    parser.add_argument(
+        "--references",
+        default="",
+        help="Comma-separated artist or song references",
+    )
     parser.add_argument("--tempo", required=True, help="Tempo or tempo range")
     parser.add_argument("--key", default="TBD", help="Key center")
     parser.add_argument("--harmony", default="TBD", help="Harmonic direction")
@@ -24,29 +52,56 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def clean_line(value: str) -> str:
+    """Collapse whitespace and line breaks into one display line."""
+    return " ".join(value.replace("\r", "\n").split())
+
+
+def require_line(label: str, value: str) -> str:
+    cleaned = clean_line(value)
+    if not cleaned:
+        raise SystemExit(f"error: {label} must not be empty")
+    return cleaned
+
+
+def parse_references(value: str) -> list[str]:
+    return [item for item in (clean_line(part) for part in value.split(",")) if item]
+
+
+def build_brief(args: argparse.Namespace) -> str:
+    title = require_line("title", args.title)
+    fields = {
+        "style": require_line("style", args.style),
+        "mood": require_line("mood", args.mood),
+        "tempo": require_line("tempo", args.tempo),
+        "key": require_line("key", args.key),
+        "harmony": require_line("harmony", args.harmony),
+        "palette": require_line("palette", args.palette),
+        "finish": require_line("finish", args.finish),
+        "deliverable": require_line("deliverable", args.deliverable),
+    }
+    lines = [f"Title: {title}", "Brief:"]
+    for name in BRIEF_FIELDS:
+        lines.append(f"- {FIELD_LABELS[name]}: {fields[name]}")
+
+    references = parse_references(args.references)
+    if references:
+        lines.append(f"- References: {', '.join(references)}")
+
+    return "\n".join(lines) + "\n"
+
+
+def write_text(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+
+
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
 
-    references = [item.strip() for item in args.references.split(",") if item.strip()]
-    lines = [
-        f"Title: {args.title}",
-        "Brief:",
-        f"- Style: {args.style}",
-        f"- Mood: {args.mood}",
-        f"- Tempo: {args.tempo}",
-        f"- Key: {args.key}",
-        f"- Harmony: {args.harmony}",
-        f"- Palette: {args.palette}",
-        f"- Finish level: {args.finish}",
-        f"- Deliverable: {args.deliverable}",
-    ]
-
-    if references:
-        lines.append(f"- References: {', '.join(references)}")
-
     out_path = Path(args.out)
-    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_text(out_path, build_brief(args))
     print(out_path)
 
 
